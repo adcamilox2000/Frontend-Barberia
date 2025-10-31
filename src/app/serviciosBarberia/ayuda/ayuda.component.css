@@ -1,0 +1,28 @@
+/*
+ * Estilo para la sección "En Construcción"
+ */
+.mi-seccion-construccion {
+  /* Fondo claro (puedes usar el color que prefieras) */
+  background-color: #f8f9fa; /* Este es el color 'bg-light' de Bootstrap */
+
+  /* Borde punteado que usa el color de borde estándar de Bootstrap */
+  border: 3px dashed var(--bs-border-color);
+}
+
+/* * Opcional: Animación sutil para el ícono 
+ * (le da un toque de "trabajo en progreso")
+ */
+.fa-person-digging {
+  animation: digging-animation 2s ease-in-out infinite;
+}
+.mi-color {
+  background-color: #764ba2;
+}
+.mi-color2 {
+  background-color: #e4c6ff;
+}
+@keyframes digging-animation {
+  0% { transform: rotate(-8deg) translateX(-5px); }
+  50% { transform: rotate(8deg) translateX(5px); }
+  100% { transform: rotate(-8deg) translateX(-5px); }
+}

@@ -1,0 +1,27 @@
+body {
+    overflow-x: hidden; /* Evita el desbordamiento horizontal */
+  }
+
+.contenedor {
+    min-height:50vh;
+    position:relative;  
+   }   
+footer{    
+    padding:15px;
+}
+.mi-fondo-general {
+    background-color: #897f94; 
+}
+
+/*
+body {
+  background-image: url('/assets/44.jpg');
+  background-size: 100%; /* Ajusta este valor: 80%, 70%, 60%, etc. 
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+ */

@@ -1,0 +1,82 @@
+/* Gradiente para el header */
+.bg-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Mejorar inputs */
+.form-control:focus,
+.form-select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+
+.mi-fondo-formulario {
+  /* Puedes usar un color hexadecimal, rgb, o un nombre */
+  background-color: #202020; /* Este es un gris muy claro, similar a bg-light */
+}
+
+/* Hover en botones */
+.btn-primary {
+  background: linear-gradient(135deg, #3b3b3b 0%, #764ba2 100%);
+  border: none;
+  transition: transform 0.2s;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #ff0000 0%, #764ba2 100%);
+  border: none;
+  transition: transform 0.2s;
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(57, 89, 232, 0.4);
+}
+
+.btn-outline-secondary:hover {
+  transform: translateY(-2px);
+  background: red;
+  border: none;
+  transition: transform 0.2s;
+}
+
+/* Card con sombra suave */
+.card {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.card-header {
+  border-bottom: none;
+}
+
+/* Estilo para la vista previa de imagen */
+.img-thumbnail {
+  border: 3px solid #667eea;
+  padding: 5px;
+  transition: transform 0.3s ease;
+}
+
+.img-thumbnail:hover {
+  transform: scale(1.05);
+}
+
+/* Iconos con color */
+.text-primary { color: #667eea !important; }
+.text-success { color: #48bb78 !important; }
+.text-info { color: #4299e1 !important; }
+.text-warning { color: #ed8936 !important; }
+.text-danger { color: #f56565 !important; }
+
+/* Animación suave para inputs */
+.form-control,
+.form-select {
+  transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  transform: translateY(-2px);
+}
+

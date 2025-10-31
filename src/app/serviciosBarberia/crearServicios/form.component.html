@@ -1,0 +1,155 @@
+<div class="container py-5 mi-fondo-general">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-gradient bg-dark py-4">
+          <h3 class="mb-0 text-center text-white">
+            <i class="fas fa-cut me-2"></i>Crear Nuevo Servicio de Barbería
+          </h3>
+        </div>
+
+        <div class="card-body p-5 mi-fondo-formulario">
+          <form>
+            <!-- Nombre -->
+            <div class="mb-4">
+              <label for="nombre" class="form-label fw-bold text-white">
+                <i class="fas fa-tag me-2 text-primary"></i>Nombre del Servicio
+              </label>
+              <input 
+                type="text" 
+                class="form-control form-control-lg" 
+                [(ngModel)]="servicioBarberia.nombre" 
+                name="nombre"
+                placeholder="Ej: Corte Clásico">
+            </div>
+
+            <!-- Descripción -->
+            <div class="mb-4">
+              <label for="descripcion" class="form-label fw-bold text-white">
+                <i class="fas fa-align-left me-2 text-primary"></i>Descripción
+              </label>
+              <textarea 
+                class="form-control" 
+                rows="3"
+                [(ngModel)]="servicioBarberia.descripcion" 
+                name="descripcion"
+                placeholder="Describe el servicio..."></textarea>
+            </div>
+
+            <!-- Precio y Duración en fila -->
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <label for="precio" class="form-label fw-bold text-white">
+                  <i class="fas fa-dollar-sign me-2 text-success"></i>Precio
+                </label>
+                <div class="input-group input-group-lg">
+                  <span class="input-group-text">$</span>
+                  <input 
+                    type="number" 
+                    class="form-control" 
+                    [(ngModel)]="servicioBarberia.precio" 
+                    name="precio"
+                    placeholder="0">
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="duracion" class="form-label fw-bold text-white">
+                  <i class="fas fa-clock me-2 text-info"></i>Duración
+                </label>
+                <div class="input-group input-group-lg">
+                  <input 
+                    type="number" 
+                    class="form-control" 
+                    [(ngModel)]="servicioBarberia.duracion" 
+                    name="duracion"
+                    placeholder="0">
+                  <span class="input-group-text">min</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- URL de Imagen -->
+            <div class="mb-4">
+              <label for="imagenUrl" class="form-label fw-bold text-white">
+                <i class="fas fa-image me-2 text-warning"></i>URL de la Imagen
+              </label>
+              <input 
+                type="url" 
+                class="form-control form-control-lg" 
+                [(ngModel)]="servicioBarberia.imagenUrl" 
+                name="imagenUrl"
+                placeholder="https://ejemplo.com/imagen.jpg">
+              
+              <!-- Vista previa de la imagen -->
+              <div *ngIf="servicioBarberia.imagenUrl" class="mt-3 text-center">
+                <img 
+                  [src]="servicioBarberia.imagenUrl" 
+                  alt="Vista previa"
+                  class="img-thumbnail rounded shadow-sm"
+                  style="max-width: 300px; max-height: 200px; object-fit: cover;"
+                  (error)="onImageError($event)">
+                <p class="text-muted small mt-2">Vista previa de la imagen</p>
+              </div>
+            </div>
+
+            <!-- Categoría -->
+            <div class="mb-4">
+              <label for="categoria" class="form-label fw-bold text-white">
+                <i class="fas fa-list me-2 text-danger"></i>Categoría
+              </label>
+              <select class="form-select form-select-lg" [(ngModel)]="servicioBarberia.objCategoria" name="categoria"> <option [ngValue]="null" disabled>Seleccione una categoría</option>
+                <option [ngValue]="null" disabled>Seleccione una categoría</option>
+                <option *ngFor="let categoria of categorias" [ngValue]="categoria">
+                  {{ categoria.nombre }}
+                </option>
+              </select>
+            </div>
+
+            <!-- ✅ NUEVO: Estado del Servicio -->
+            <div class="mb-4">
+              <label class="form-label fw-bold text-white d-block">
+                <i class="fas fa-toggle-on me-2 text-success"></i>Estado del Servicio
+              </label>
+              <div class="form-check form-switch">
+                <input 
+                  class="form-check-input" 
+                  type="checkbox" 
+                  role="switch" 
+                  id="estadoSwitch"
+                  [(ngModel)]="servicioBarberia.estado"
+                  name="estado"
+                  style="width: 3rem; height: 1.5rem;">
+                <label class="form-check-label text-white ms-2" for="estadoSwitch">
+                  <span *ngIf="servicioBarberia.estado" class="badge bg-success">
+                    <i class="fas fa-check-circle me-1"></i>Activo
+                  </span>
+                  <span *ngIf="!servicioBarberia.estado" class="badge bg-secondary">
+                    <i class="fas fa-times-circle me-1"></i>Inactivo
+                  </span>
+                </label>
+              </div>
+              <small class="text-muted">Los servicios inactivos no estarán disponibles para los clientes</small>
+            </div>
+
+            <!-- Botones -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-5">
+              <button 
+                type="button"
+                class="btn btn-secondary btn-outline-secondary btn-lg px-5" 
+                [routerLink]="['/serviciosBarberia/listarServicios']">
+                <i class="fas fa-times me-2"></i>Cancelar
+              </button>
+              <button 
+                type="button"
+                class="btn btn-primary btn-lg px-5 shadow" 
+                (click)='crearServicioBarberia()'>
+                <i class="fas fa-save me-2"></i>Guardar Servicio
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
